@@ -22,7 +22,7 @@
 <link rel="icon" href="icon-192.png">
 <style>
   :root{
-    --bg:#f2f2f7; --card:#fff; --text:#111; --sub:#6b6b70; --line:#e3e3e8; --accent:#34c759; --accent2:#06c755;
+    --bg:#f2f2f7; --card:#fff; --text:#111; --sub:#6b6b70; --line:#e3e3e8; --accent:#34c759; --accent2:#1fa5a0;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
@@ -53,6 +53,7 @@
   input[type=text],input[type=number],input[type=time]{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);
     border-radius:10px;background:#fafafa;color:var(--text);-webkit-user-select:text;user-select:text}
   .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .scene-note{font-size:12px;color:var(--sub);margin:10px 2px 0;line-height:1.6}
   .chip{padding:7px 12px;border-radius:999px;background:#eeeef3;font-size:14px}
   .chip.sel{background:var(--accent);color:#fff}
   .small-link{font-size:13px;color:#0a7cff;margin-top:8px;padding:4px 0}
@@ -110,7 +111,7 @@
   .circle svg{fill:#fff}
   .lbl{font-size:13px;margin-top:8px;text-align:center}
 
-  /* ---------- iPhone風 ---------- */
+  /* ---------- 標準電話風 ---------- */
   .ios{font-family:-apple-system,"SF Pro Display","Hiragino Sans",sans-serif}
   .ios .shade{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45))}
   .ios.nophoto .bgimg{background:linear-gradient(160deg,#5b6170 0%,#2d3038 55%,#1b1c20 100%);filter:none}
@@ -139,13 +140,13 @@
   .ios .avatar-sm{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;background:#8e8e93 center/cover;display:grid;place-items:center;font-size:24px}
   .ios.calling .top{padding-top:56px}
 
-  /* ---------- LINE風 ---------- */
+  /* ---------- アプリ通話風 ---------- */
   .ln{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
   .ln .shade{background:rgba(20,22,26,.62)}
   .ln.nophoto .bgimg{background:linear-gradient(180deg,#3a4049,#1d2025);filter:none}
   .ln .head{text-align:center;padding-top:9vh}
   .ln .applbl{font-size:13px;opacity:.85;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:28px}
-  .ln .applbl i{width:18px;height:18px;border-radius:5px;background:#06c755;display:grid;place-items:center}
+  .ln .applbl i{width:18px;height:18px;border-radius:5px;background:#1fa5a0;display:grid;place-items:center}
   .ln .applbl i svg{width:12px;height:12px;fill:#fff}
   .ln .pic{width:112px;height:112px;border-radius:50%;margin:0 auto;background:#b8bcc4 center/cover;display:grid;place-items:center;overflow:hidden}
   .ln .pic svg{width:76px;height:76px;fill:#fff;margin-top:22px}
@@ -188,10 +189,16 @@
   <button class="try" id="testBtn">▶ まず3秒で着信を体験してみる</button>
 
   <div class="card">
+    <h2>場面からえらぶ（ワンタップ）</h2>
+    <div class="chips" id="sceneChips" style="margin-top:0"></div>
+    <p class="scene-note" id="sceneNote"></p>
+  </div>
+
+  <div class="card">
     <h2>着信画面のデザイン</h2>
     <div class="seg" id="styleSeg">
-      <button data-v="line"><span class="ico" style="background:#06c755"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span>LINE風<small>アプリの通話</small></button>
-      <button data-v="ios"><span class="ico" style="background:#34c759"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>iPhone風<small>普通の電話</small></button>
+      <button data-v="line"><span class="ico" style="background:#1fa5a0"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg></span>アプリ通話風<small>通話アプリの着信</small></button>
+      <button data-v="ios"><span class="ico" style="background:#34c759"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>標準電話風<small>普通の電話</small></button>
     </div>
   </div>
 
@@ -247,6 +254,7 @@
     </ul>
     <p>追加したアイコンから開くと、アドレスバーのない全画面になり、本物の着信のように見えます。</p>
   </details>
+  <p class="privacy"><a href="nomikai.html" style="color:inherit">📖 飲み会を自然に抜ける5つの方法</a></p>
   <p class="privacy">🔒 名前や写真は、このスマホの中にだけ保存されます。<br>どこにも送信されず、登録も不要です。<br>ジョークと、自分の身を守るためのアプリです。人をだまして困らせる使い方はやめてね。</p>
 </section>
 
@@ -282,7 +290,7 @@
     msg:'M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z',
     alarm:'M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z',
     person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
-    bubble:'M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z'
+    bubble:'M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'
   };
   const icon = k => `<svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
   const keypadIcon = (() => { let c=''; for(let r=0;r<4;r++) for(let q=0;q<3;q++) if(r<3||q===1) c+=`<circle cx="${5+q*7}" cy="${2.5+r*6.3}" r="2.1"/>`; return `<svg viewBox="0 0 24 24">${c}</svg>`; })();
@@ -307,8 +315,16 @@
   const save = () => Object.keys(S).forEach(k => store.set(k, S[k]));
 
   const PRESETS = ['お母さん','お父さん','おばあちゃん','バイト先','店長','先輩','ゆうと','けんた','さき','あや'];
-  const RINGS = [['line','LINE風の着信音'],['ios','iPhone風の着信音'],['none','音なし（バイブのみ）']];
-  const TIMES = [[10,'10秒'],[30,'30秒'],[60,'1分'],[180,'3分'],[300,'5分'],[600,'10分'],[900,'15分'],[1800,'30分'],['min','分を入力'],['at','時刻で指定']];
+  const RINGS = [['line','アプリ通話風の着信音'],['ios','標準電話風の着信音'],['none','音なし（バイブのみ）']];
+  // 場面ごとのおすすめ設定（押すとデザイン・相手・時間・音をまとめて設定）
+  const SCENES = [
+    {k:'nomi',  l:'🍻 飲み会用', style:'line', name:'お母さん', time:1800, ring:'line', note:'30分後に「お母さん」からアプリ通話。帰る口実に。'},
+    {k:'date',  l:'☕ デート用', style:'ios',  name:'バイト先', time:3600, ring:'ios',  note:'1時間後に「バイト先」から電話。合わなかった時の保険に。'},
+    {k:'mtg',   l:'💼 会議・商談用', style:'ios', name:'店長', time:900, ring:'none', note:'15分後に「店長」から電話。音なしで目立たず抜けられます。'},
+    {k:'kaeri', l:'🌙 夜道・ひとり用', style:'ios', name:'お父さん', time:10, ring:'ios', note:'10秒後に「お父さん」から電話。話しているふりで安心。'},
+    {k:'now',   l:'⚡ 今すぐ抜けたい', style:'line', name:'先輩', time:30, ring:'line', note:'30秒後に「先輩」からアプリ通話。'}
+  ];
+  const TIMES = [[10,'10秒'],[30,'30秒'],[60,'1分'],[180,'3分'],[300,'5分'],[600,'10分'],[900,'15分'],[1800,'30分'],[3600,'1時間'],['min','分を入力'],['at','時刻で指定']];
 
   // ---------- 設定画面の描画 ----------
   function renderSetup(){
@@ -328,7 +344,14 @@
     $('#ringChips').innerHTML = RINGS.map(([v,l]) => `<button class="chip ${v===S.ring?'sel':''}" data-r="${v}">${l}</button>`).join('');
     $('#swVib').classList.toggle('on', S.vib);
     $('#swDark').classList.toggle('on', S.dark);
+    const cur = SCENES.find(x => x.style===S.style && x.name===S.name && x.time===S.time && x.ring===S.ring);
+    $('#sceneChips').innerHTML = SCENES.map(x => `<button class="chip ${cur&&cur.k===x.k?'sel':''}" data-s="${x.k}">${x.l}</button>`).join('');
+    $('#sceneNote').textContent = cur ? cur.note : '押すと、おすすめの相手・時間・着信音がまとめて入ります。あとから自由に変えられます。';
   }
+  $('#sceneChips').addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return;
+    const x = SCENES.find(v => v.k===b.dataset.s); if(!x) return;
+    Object.assign(S, {style:x.style, name:x.name, time:x.time, ring:x.ring}); if(S.ring==='none') S.vib=true;
+    save(); renderSetup(); });
 
   $('#styleSeg').addEventListener('click', e => { const b=e.target.closest('button'); if(!b) return; S.style=b.dataset.v; save(); renderSetup(); });
   $('#presetChips').addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return; S.name=b.dataset.p; save(); renderSetup(); });
@@ -432,7 +455,7 @@
     unlockAudio(); keepAwake();
     target = t; phase = 'standby';
     $('#standby').classList.toggle('dark', S.dark);
-    $('#cdWho').textContent = `${S.style==='line'?'LINE風':'iPhone風'}・${S.name}`;
+    $('#cdWho').textContent = `${S.style==='line'?'アプリ通話風':'標準電話風'}・${S.name}`;
     show('standby'); updateCountdown();
     clearInterval(tick); tick = setInterval(updateCountdown, 250);
   }
@@ -508,7 +531,7 @@
         <div class="top"><div class="name" style="font-size:32px">${name()}</div><div class="timer" id="callTime">00:00</div></div>
         <div class="grid">
           <button class="gbtn tg"><div class="circle">${icon('speaker')}</div><div class="lbl">スピーカー</div></button>
-          <button class="gbtn tg"><div class="circle">${icon('video')}</div><div class="lbl">FaceTime</div></button>
+          <button class="gbtn tg"><div class="circle">${icon('video')}</div><div class="lbl">ビデオ</div></button>
           <button class="gbtn tg"><div class="circle">${icon('micoff')}</div><div class="lbl">消音</div></button>
           <button class="gbtn"><div class="circle">${icon('add')}</div><div class="lbl">追加</div></button>
           <button class="gbtn end" data-a="end"><div class="circle hang">${icon('phone')}</div><div class="lbl">終了</div></button>
